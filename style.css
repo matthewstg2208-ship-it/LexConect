@@ -1,0 +1,351 @@
+/*
+ * LexConnect – Custom Styles
+ * Styling tambahan yang melengkapi Tailwind CSS.
+ * Mencakup: hero background, navbar scrolled state, form inputs,
+ * modal animations, chat bubbles, lawyer card effects, dan utilities.
+ */
+
+/* ============================================================
+   GLOBAL & TYPOGRAPHY
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   NAVBAR – State scrolled
+   ============================================================ */
+#navbar.scrolled .nav-link {
+  color: #374151; /* text-gray-700 */
+}
+#navbar.scrolled .nav-link:hover {
+  color: #0F2554; /* navy-900 */
+}
+#navbar.scrolled .nav-btn-secondary {
+  border-color: #0F2554;
+  color: #0F2554;
+}
+#navbar.scrolled .nav-btn-secondary:hover {
+  background-color: #E8EDF8;
+}
+#navbar.scrolled .nav-hamburger {
+  color: #0F2554;
+}
+#navbar.scrolled .nav-logo-text {
+  color: #0F2554;
+}
+
+/* Default (transparent hero) nav links */
+.nav-link {
+  color: rgba(255,255,255,0.85);
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: #fff;
+}
+.nav-logo-text {
+  color: #fff;
+}
+.nav-btn-secondary {
+  border-color: rgba(255,255,255,0.6);
+  color: #fff;
+}
+
+/* ============================================================
+   HERO BACKGROUND
+   ============================================================ */
+.hero-bg {
+  background: linear-gradient(135deg, #0F2554 0%, #1A3480 40%, #0F8080 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(201,162,39,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(15,128,128,0.15) 0%, transparent 45%),
+    radial-gradient(circle at 60% 90%, rgba(43,75,170,0.2) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Decorative grid pattern overlay */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M40 0H0M0 40V0' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ============================================================
+   FORM INPUTS – Reusable styled inputs
+   ============================================================ */
+.form-input {
+  display: block;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #E5E7EB;
+  font-size: 0.875rem;
+  font-family: inherit;
+  background: #fff;
+  color: #374151;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #2B4BAA;
+  box-shadow: 0 0 0 3px rgba(43,75,170,0.12);
+}
+
+.form-input.border-red-400 {
+  border-color: #F87171;
+  box-shadow: 0 0 0 3px rgba(248,113,113,0.12);
+}
+
+select.form-input {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1.25em 1.25em;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ============================================================
+   LAWYER CARD – Hover & transitions
+   ============================================================ */
+.lawyer-card {
+  transition: transform 0.22s cubic-bezier(.22,.61,.36,1), box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.lawyer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(15,37,84,0.14);
+}
+
+/* Grid card avatar gradient */
+.lawyer-card .avatar-gradient {
+  background: linear-gradient(135deg, #0F2554 0%, #2B4BAA 100%);
+}
+
+/* ============================================================
+   CATEGORY CARD
+   ============================================================ */
+.category-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(15,37,84,0.1);
+}
+
+/* ============================================================
+   MODAL – Overlay & animation
+   ============================================================ */
+.modal-overlay {
+  background: rgba(10, 20, 50, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeIn 0.18s ease;
+}
+
+.modal-overlay.hidden {
+  display: none !important;
+  animation: none;
+}
+
+.modal-content {
+  animation: slideUp 0.22s cubic-bezier(.22,.61,.36,1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   CHAT BUBBLES
+   ============================================================ */
+#chatMessages {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+#chatMessages::-webkit-scrollbar { width: 4px; }
+#chatMessages::-webkit-scrollbar-track { background: transparent; }
+#chatMessages::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-radius: 4px; }
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+#toast {
+  animation: slideInRight 0.28s cubic-bezier(.22,.61,.36,1);
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+.faq-answer {
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 2px 12px rgba(15,37,84,0.06);
+}
+
+/* ============================================================
+   HOW IT WORKS – Step connector
+   ============================================================ */
+#stepsGrid > * {
+  position: relative;
+  z-index: 10;
+}
+
+/* ============================================================
+   BOOKING – Method option selected state
+   ============================================================ */
+.method-option {
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.method-option:has(input[type="radio"]:checked) {
+  border-color: #0F2554 !important;
+  background-color: #E8EDF8 !important;
+}
+
+/* ============================================================
+   SCROLLBAR – Global slim scrollbar
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F3F4F6; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: #CBD5E1 #F3F4F6; }
+
+/* ============================================================
+   SECTION SCROLL PADDING (kompensasi fixed navbar)
+   ============================================================ */
+#categories,
+#lawyers,
+#how-it-works,
+#testimonials,
+#faq,
+#contact {
+  scroll-margin-top: 72px;
+}
+
+/* ============================================================
+   BADGE VERIFIED – Teal accent
+   ============================================================ */
+.badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0F8080;
+  background: rgba(15,128,128,0.08);
+  border: 1px solid rgba(15,128,128,0.2);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* ============================================================
+   BADGE ONLINE – Pulsing green dot
+   ============================================================ */
+.badge-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #16A34A;
+  background: rgba(22,163,74,0.08);
+  border: 1px solid rgba(22,163,74,0.2);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* ============================================================
+   PRICE RANGE SLIDER
+   ============================================================ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #E5E7EB;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0F2554;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(15,37,84,0.25);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0F2554;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+/* ============================================================
+   RESPONSIVE HELPERS
+   ============================================================ */
+@media (max-width: 640px) {
+  .hero-bg h1 { font-size: 2rem; line-height: 1.2; }
+  .modal-content { max-height: 95vh; }
+}
+
+/* ============================================================
+   PRINT STYLES (menyembunyikan elemen interaktif)
+   ============================================================ */
+@media print {
+  #navbar, #scrollTop, #toast, .modal-overlay, footer { display: none !important; }
+}
